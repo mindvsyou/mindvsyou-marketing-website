@@ -1,4 +1,4 @@
-# Mindy handoff: add the mascot to quiz.mindvsyou.io
+# Mindy handoff: add the mascot to pyq.mindvsyou.io
 
 Paste this whole file to the Claude working on the quiz app repo. Source of truth is the marketing repo
 (`mindvsyou-marketing-website`), files `mindy.svg`, `style.css` (lines 80-97) and `home.css` (lines 84-89).

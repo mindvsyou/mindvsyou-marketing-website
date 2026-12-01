@@ -1,9 +1,9 @@
 # MindVsYou
 
-> MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students log in at quiz.mindvsyou.io with a Student ID and PIN — no app install required — and practice MCQs, case-based questions, and real Previous Year Questions (PYQs) for CBSE Class 10 Science (Mathematics coming soon), with instant answer explanations and progress tracking.
+> MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students log in at pyq.mindvsyou.io with a Student ID and PIN — no app install required — and practice MCQs, case-based questions, and real Previous Year Questions (PYQs) for CBSE Class 10 Science (Mathematics coming soon), with instant answer explanations and progress tracking.
 
 ## Key facts
-- Product: quiz.mindvsyou.io (the practice app). mindvsyou.io (this marketing site).
+- Product: pyq.mindvsyou.io (the practice app). mindvsyou.io (this marketing site).
 - Audience: CBSE Class 10 students; also schools and coaching institutes enrolling their students.
 - Pricing: Free during beta for the first 100 students. No credit card required.
 - Subjects available: Science (live). Mathematics (in development, not yet available).

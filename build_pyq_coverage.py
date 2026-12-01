@@ -3,7 +3,7 @@
 from the quiz app's public inventory endpoint.
 
 Run:  python build_pyq_coverage.py
-Fetches https://quiz.mindvsyou.io/api/public/pyq-inventory, saves the last good copy to
+Fetches https://pyq.mindvsyou.io/api/public/pyq-inventory, saves the last good copy to
 data/pyq-inventory.json and writes the page. If the fetch fails it reuses that copy;
 if there is none it exits with an error. Numbers are never hardcoded or zero-filled.
 Commit the regenerated HTML, data file and sitemap when the question bank changes.
@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-ENDPOINT = "https://quiz.mindvsyou.io/api/public/pyq-inventory"
+ENDPOINT = "https://pyq.mindvsyou.io/api/public/pyq-inventory"
 SNAPSHOT = ROOT / "data" / "pyq-inventory.json"
 OUT = ROOT / "class-10-science-pyq-coverage.html"
 SITE = "https://mindvsyou.io"
@@ -242,7 +242,7 @@ def build_thanks_page(c, page, download):
 
 {footer}"""
 
-QUIZ_PYQ ="https://quiz.mindvsyou.io/pyq?class=10&subject=science"
+QUIZ_PYQ ="https://pyq.mindvsyou.io/pyq?class=10&subject=science"
 
 
 def practice_url(kind=None, chapter=None):
@@ -675,7 +675,7 @@ def build(d):
         <div class="stat"><span class="stat-icon" aria-hidden="true">&#128197;</span><span class="stat-num">{y0}&ndash;{y1}</span><span class="stat-label">board years</span></div>
         <div class="stat"><span class="stat-icon" aria-hidden="true">&#10024;</span><span class="stat-num">{n_types}</span><span class="stat-label">question types</span></div>
       </div>
-      <div class="quick-answer"><span class="qa-label">Quick answer</span><p><strong>Where can I practise CBSE Class 10 Science PYQs chapter-wise?</strong> On <a href="{esc(practice)}">quiz.mindvsyou.io</a>: {total} practice questions from board years {y0}&ndash;{y1}, in MCQ, assertion-reason, very short, short, long and case-based formats, with instant marking for MCQs. Miss a question and it comes back for another shot, and you can see which chapters are pulling your score down. You can start as a guest, no account needed.</p></div>
+      <div class="quick-answer"><span class="qa-label">Quick answer</span><p><strong>Where can I practise CBSE Class 10 Science PYQs chapter-wise?</strong> On <a href="{esc(practice)}">pyq.mindvsyou.io</a>: {total} practice questions from board years {y0}&ndash;{y1}, in MCQ, assertion-reason, very short, short, long and case-based formats, with instant marking for MCQs. Miss a question and it comes back for another shot, and you can see which chapters are pulling your score down. You can start as a guest, no account needed.</p></div>
       <p>Some board questions have several parts, and each part can count as its own practice question.</p>
       <p>{top_line}</p>
 
@@ -699,7 +699,7 @@ def build(d):
       <nav class="post-toc" aria-label="Chapters"><h2>Jump to a chapter</h2><ol>{toc}</ol></nav>
 {chr(10).join(sections)}
 
-      <h2 id="how-practice-works">How practice works on quiz.mindvsyou.io</h2>
+      <h2 id="how-practice-works">How practice works on pyq.mindvsyou.io</h2>
       <ul>
         <li><strong>MCQ practice:</strong> 10 questions per round, by chapter and optional subtopic, with instant marking, the official answer and an AI explanation. {ar_line}Guests can use it without an account.</li>
         <li><strong>Subjective practice:</strong> 10 questions per round by chapter, subtopic and type. You write your answer first, then rate yourself against the official answer.</li>
@@ -711,7 +711,7 @@ def build(d):
 
       <h2 id="faq">Frequently asked questions</h2><div class="post-faq">{faq_html}</div>
 
-      <div class="post-cta"><h3>Pick a chapter and start</h3><p>Open PYQ practice on quiz.mindvsyou.io. Miss one and it comes back.</p><div class="btn-row"><a href="{esc(practice)}" class="btn btn-green">Practise Class 10 Science PYQs &rarr;</a></div><p class="cta-sub"><a href="cbse-class-10-science-pyq.html">What PYQs are and how to use them →</a> · <a href="class-10-science-previous-year-question-paper.html">Question paper PDFs →</a>{f' · <a href="{PDF_PAGE}">Chapter PDFs →</a>' if pdf_line else ""}</p></div>
+      <div class="post-cta"><h3>Pick a chapter and start</h3><p>Open PYQ practice on pyq.mindvsyou.io. Miss one and it comes back.</p><div class="btn-row"><a href="{esc(practice)}" class="btn btn-green">Practise Class 10 Science PYQs &rarr;</a></div><p class="cta-sub"><a href="cbse-class-10-science-pyq.html">What PYQs are and how to use them →</a> · <a href="class-10-science-previous-year-question-paper.html">Question paper PDFs →</a>{f' · <a href="{PDF_PAGE}">Chapter PDFs →</a>' if pdf_line else ""}</p></div>
 
 
     </div>
@@ -881,7 +881,7 @@ def build_pdf_page(d):
                      f"Click Get the PDF on the chapter, pay {PDF_PRICE} on the secure Razorpay page with UPI, card or netbanking, and you are taken straight to a page with your download button. "
                      "If anything goes wrong, email hello@mindvsyou.io with your payment id."))
     faqs.append(("Can I practice the same questions online instead?",
-                 f"Yes. The same CBSE Class 10 Science PYQs can be practiced chapter by chapter on quiz.mindvsyou.io, where questions you get wrong come back for another shot. "
+                 f"Yes. The same CBSE Class 10 Science PYQs can be practiced chapter by chapter on pyq.mindvsyou.io, where questions you get wrong come back for another shot. "
                  f"See {PAGE_URL} for what each chapter covers."))
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
 

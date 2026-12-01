@@ -2,11 +2,11 @@
 *Reference doc for writing social media posts, journalist pitches, and articles about MindVsYou. Paste this into the Claude Project's knowledge/instructions.*
 
 ## What it is
-MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students practice Maths and Science through MCQs, case-based questions, Assertion-Reason questions, and real CBSE Previous Year Questions (PYQs) from 2022–2026 — chapter by chapter, with instant explanations. No app download required; works at quiz.mindvsyou.io.
+MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students practice Maths and Science through MCQs, case-based questions, Assertion-Reason questions, and real CBSE Previous Year Questions (PYQs) from 2022–2026 — chapter by chapter, with instant explanations. No app download required; works at pyq.mindvsyou.io.
 
 - **Company:** Sparqity Private Limited (India)
 - **Marketing site:** mindvsyou.io
-- **Product/app:** quiz.mindvsyou.io
+- **Product/app:** pyq.mindvsyou.io
 - **Stage:** Beta — 100 free beta spots, all features included
 - **Subjects covered:** Maths & Science, CBSE Class 10 (currently — do not imply other classes/boards/subjects are covered yet)
 - **Contact:** hello@mindvsyou.io · Instagram @mindvsyou · LinkedIn /company/mindvsyou-ai
