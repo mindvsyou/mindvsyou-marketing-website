@@ -102,6 +102,15 @@ function initCtaTracking() {
       gtag('event', 'free_pdf_click', { pdf_chapter: free.dataset.freePdf });
       return;
     }
+    // WhatsApp practice bot. No link_url, to keep phone numbers out of our event parameters.
+    const wa = e.target.closest('a[data-whatsapp]');
+    if (wa && typeof gtag === 'function') {
+      gtag('event', 'cta_click', {
+        cta_text: wa.textContent.replace(/\s+/g, ' ').trim(),
+        cta_location: 'whatsapp_' + wa.dataset.whatsapp,
+      });
+      return;
+    }
     const link = e.target.closest('a[href^="' + CONFIG.appLink + '"]');
     if (!link || typeof gtag !== 'function') return;
     gtag('event', 'cta_click', {
