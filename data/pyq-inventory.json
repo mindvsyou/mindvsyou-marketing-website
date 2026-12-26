@@ -1,7 +1,7 @@
 {
  "class": "10",
  "subject": "Science",
- "generatedAt": "2026-11-07T00:40:41.426Z",
+ "generatedAt": "2026-12-26T01:53:07.481Z",
  "practiceUrl": "https://pyq.mindvsyou.io/pyq",
  "totalQuestions": 1467,
  "years": [
@@ -15,11 +15,11 @@
    "chapter": "Chemical Reactions and Equations",
    "total": 135,
    "byType": {
-    "LA": 4,
-    "VSA": 33,
-    "SA": 37,
     "Assertion-Reason": 6,
-    "MCQ": 55
+    "MCQ": 55,
+    "SA": 37,
+    "VSA": 33,
+    "LA": 4
    },
    "years": [
     2023,
@@ -101,12 +101,12 @@
    "chapter": "Acids, Bases and Salts",
    "total": 131,
    "byType": {
-    "SA": 28,
-    "LA": 7,
-    "Assertion-Reason": 2,
-    "VSA": 20,
     "Case-based": 7,
-    "MCQ": 67
+    "LA": 7,
+    "MCQ": 67,
+    "VSA": 20,
+    "Assertion-Reason": 2,
+    "SA": 28
    },
    "years": [
     2023,
@@ -186,12 +186,12 @@
    "chapter": "Metals and Non-Metals",
    "total": 114,
    "byType": {
-    "Assertion-Reason": 14,
-    "VSA": 13,
-    "SA": 32,
-    "Case-based": 10,
     "LA": 4,
-    "MCQ": 41
+    "Case-based": 10,
+    "SA": 32,
+    "MCQ": 41,
+    "Assertion-Reason": 14,
+    "VSA": 13
    },
    "years": [
     2023,
@@ -272,11 +272,11 @@
    "chapter": "Carbon and Its Compounds",
    "total": 107,
    "byType": {
-    "MCQ": 28,
+    "LA": 54,
     "Case-based": 5,
     "VSA": 8,
-    "LA": 54,
     "SA": 2,
+    "MCQ": 28,
     "Assertion-Reason": 10
    },
    "years": [
@@ -358,12 +358,12 @@
    "chapter": "Life Processes",
    "total": 162,
    "byType": {
-    "LA": 6,
-    "Case-based": 5,
-    "Assertion-Reason": 18,
+    "MCQ": 52,
     "SA": 34,
-    "VSA": 47,
-    "MCQ": 52
+    "Case-based": 5,
+    "LA": 6,
+    "Assertion-Reason": 18,
+    "VSA": 47
    },
    "years": [
     2023,
@@ -443,12 +443,12 @@
    "chapter": "Control and Coordination",
    "total": 101,
    "byType": {
-    "Assertion-Reason": 5,
-    "VSA": 33,
-    "SA": 19,
-    "LA": 8,
     "MCQ": 31,
-    "Case-based": 5
+    "Case-based": 5,
+    "Assertion-Reason": 5,
+    "LA": 8,
+    "SA": 19,
+    "VSA": 33
    },
    "years": [
     2023,
@@ -528,10 +528,10 @@
    "chapter": "How Do Organisms Reproduce?",
    "total": 107,
    "byType": {
-    "Case-based": 4,
-    "VSA": 10,
-    "MCQ": 42,
     "SA": 8,
+    "VSA": 10,
+    "Case-based": 4,
+    "MCQ": 42,
     "LA": 36,
     "Assertion-Reason": 7
    },
@@ -614,10 +614,10 @@
    "chapter": "Heredity",
    "total": 82,
    "byType": {
-    "VSA": 16,
+    "SA": 21,
     "MCQ": 27,
     "Case-based": 8,
-    "SA": 21,
+    "VSA": 16,
     "Assertion-Reason": 10
    },
    "years": [
@@ -689,11 +689,11 @@
    "chapter": "Light – Reflection and Refraction",
    "total": 111,
    "byType": {
-    "LA": 16,
-    "VSA": 29,
     "Case-based": 10,
+    "VSA": 29,
     "SA": 36,
-    "MCQ": 20
+    "MCQ": 20,
+    "LA": 16
    },
    "years": [
     2023,
@@ -742,7 +742,7 @@
      "year": 2026,
      "marks": 3,
      "text": "(a) Write the expression for the magnification produced by a lens in terms of object distance and image distance.\r\n(b) A 4 cm tall object is placed perpendicular to the principal axis of a convex lens of focal length 20 cm. Calculate the size of the image formed, if the distance of the object from the lens is 10 cm.",
-     "answer": "(a)\r\n    • Magnification, m = Image distance/Object distance / m = v/u\r\n(b)\r\n    ho = + 4 cm\r\n    f = + 20 cm\r\n    u = −10 cm\r\n    hi = ?\r\n    1/v − 1/u = 1/f\r\n    1/v = 1/f + 1/u\r\n    1/v = 1/20 + 1/(−10)\r\n    1/v = −1/20\r\n    v = −20 cm\r\n    m = v/u\r\n    m = −20/−10\r\n    m = 2\r\n    m = height of image/height of object\r\n    height of image = m × height of object\r\n    height of image = 2 × 4 cm\r\n    height of image = 8 cm",
+     "answer": "(a)\r\n    • Magnification, m = Image distance/Object distance / m = v/u\r\n(b)\r\n    hₒ = + 4 cm\r\n    f = + 20 cm\r\n    u = −10 cm\r\n    hᵢ = ?\r\n    1/v − 1/u = 1/f\r\n    1/v = 1/f + 1/u\r\n    1/v = 1/20 + 1/(−10)\r\n    1/v = −1/20\r\n    v = −20 cm\r\n    m = v/u\r\n    m = −20/−10\r\n    m = 2\r\n    m = height of image/height of object\r\n    height of image = m × height of object\r\n    height of image = 2 × 4 cm\r\n    height of image = 8 cm",
      "explanation": "(a)\r\n    • m = v/u\r\n(b)\r\n    Given: hₒ = +4 cm, f = +20 cm, u = −10 cm\r\n    1/v = 1/f + 1/u\r\n    1/v = 1/20 − 1/10\r\n    1/v = −1/20\r\n    v = −20 cm\r\n    m = v/u\r\n    m = −20/−10\r\n    m = 2\r\n    hᵢ = m × hₒ\r\n    hᵢ = 2 × 4\r\n    hᵢ = 8 cm\r\n    ∴ Image is 8 cm tall, virtual, erect and enlarged.",
      "truncated": false
     },
@@ -761,11 +761,11 @@
    "chapter": "The Human Eye and the Colourful World",
    "total": 101,
    "byType": {
-    "Assertion-Reason": 9,
-    "MCQ": 32,
     "Case-based": 2,
-    "SA": 33,
-    "VSA": 25
+    "MCQ": 32,
+    "VSA": 25,
+    "Assertion-Reason": 9,
+    "SA": 33
    },
    "years": [
     2023,
@@ -836,12 +836,12 @@
    "chapter": "Electricity",
    "total": 118,
    "byType": {
-    "Assertion-Reason": 3,
     "SA": 19,
+    "VSA": 34,
+    "MCQ": 27,
     "Case-based": 8,
     "LA": 27,
-    "VSA": 34,
-    "MCQ": 27
+    "Assertion-Reason": 3
    },
    "years": [
     2023,
@@ -924,11 +924,11 @@
    "total": 99,
    "byType": {
     "Case-based": 2,
-    "VSA": 12,
     "LA": 25,
-    "Assertion-Reason": 13,
+    "SA": 29,
+    "VSA": 12,
     "MCQ": 18,
-    "SA": 29
+    "Assertion-Reason": 13
    },
    "years": [
     2023,
@@ -1000,9 +1000,9 @@
    "total": 99,
    "byType": {
     "VSA": 31,
+    "SA": 20,
     "Assertion-Reason": 16,
-    "MCQ": 32,
-    "SA": 20
+    "MCQ": 32
    },
    "years": [
     2023,

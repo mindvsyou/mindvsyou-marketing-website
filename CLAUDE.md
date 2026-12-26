@@ -47,7 +47,7 @@ The same script also writes `class-10-science-chapter-pdfs.html`, the only page 
 (free and paid). All PDF links are kept in `data/chapter-pdfs.csv` (one row per chapter; the user edits it in Excel).
 That CSV is git-ignored and lives only on the user's laptop: every repo file is served on mindvsyou.io, so
 committing it would publish all paid Drive links. Never commit it or copy its links into other tracked files.
-The PDF page shows one card per chapter with counts and a preview gallery. `python make_pdf_previews.py`
+The PDF page shows one card per chapter with counts and a preview gallery. On each card only the chapter name and the button stand out; everything else is grey (including the preview) and the price appears only on the button (user's choice, 2026-12-26). `python make_pdf_previews.py`
 (needs pymupdf) downloads every PDF via the CSV and writes `data/chapter-pdf-stats.json` (counts, no links) and
 `images/pdf-previews/` (cover thumb + cover and up to 3 sample pages per chapter; the user approved previews of
 paid chapters on 2026-11-02). Previews are a mix the user chose: cover, the clean first MCQ page (also the card's peek image, top half),
@@ -59,7 +59,10 @@ GA Explore has "PDF sales funnel" (made 2026-11-03): page_view on class-10-scien
 → begin_checkout → purchase (closed funnel, so buyers who skip the preview drop out at step 2).
 The script also writes each paid chapter's `thanks-<random>.html` (one per chapter; a paid row with a Drive link
 but no `thank_you_page` gets a new random name written back to the CSV). The user sets that URL as the
-Razorpay payment page's redirect; a Buy PDF button appears only once `razorpay_link` is filled in. The coverage page stays facts + practice for students and
+Razorpay payment page's redirect; a Buy PDF button appears only once `razorpay_link` is filled in. A bundle row in the CSV (`type=bundle`, `drive_link` = Drive FOLDER link, `razorpay_link` = the ₹199 payment page; price in
+`BUNDLE_PRICE` in the script) adds a "Best value" banner, FAQ and schema to the PDF page and writes its own thank-you page. It reports as GA
+`pdf_chapter` = "All chapters bundle". Real links are in the CSV since 2026-12-26; the build warns if a placeholder comes back.
+The coverage page stays facts + practice for students and
 AI assistants, with just one plain link to the PDF page; don't put PDF buttons back on it.
 Rules: say "practice questions" (never "question entries"; agreed with the user, the quiz team had suggested "entries"), years come only from the endpoint (2023-2026 on 2026-10-18, 2022 still pending; never hardcode or claim more), never mention paper
 "sets", don't expand samples beyond what the endpoint returns, practice links are built only by `practice_url()` in the script (never use the endpoint's `practiceUrl`; it redirects home). Linked modes: `type=mcq-practice`, `type=subjective-interactive`, and case-based = subjective plus `&qtype=Case-based` (exact spelling; shown only for chapters with case-based questions); use the endpoint's `mcqUrl`/`subjectiveUrl` once it provides them.

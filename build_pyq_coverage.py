@@ -97,6 +97,9 @@ PDF_CSV = ROOT / "data" / "chapter-pdfs.csv"
 # Question/page counts read from each PDF's cover (no links, safe to publish). Refresh it when a PDF changes.
 PDF_STATS = ROOT / "data" / "chapter-pdf-stats.json"
 PDF_PRICE = "₹49"  # shown in the copy; keep equal to the Razorpay payment pages
+BUNDLE_PRICE = "₹199"  # all paid chapters in one Drive folder; keep equal to the bundle's Razorpay payment page
+BUNDLE_NAME = "All chapters bundle"  # also the GA pdf_chapter value for the bundle
+BUNDLE = {}  # filled by load_pdf_links() from a CSV row with type=bundle: razorpay, page, folder
 PDF_LINKS = {}  # endpoint chapter name -> Razorpay payment page; filled by load_pdf_links()
 FREE_PDFS = {}  # endpoint chapter name -> direct-download URL; filled by load_pdf_links()
 
@@ -137,6 +140,20 @@ def load_pdf_links(chapters):
         kind = row.get("type", "").lower()
         if not kind:
             continue
+        if kind == "bundle":
+            # One row: drive_link = Drive FOLDER share link, razorpay_link = the bundle payment page.
+            page = row.get("thank_you_page", "").rsplit("/", 1)[-1]
+            if not re.fullmatch(r"thanks-[a-z0-9]+\.html", page):
+                alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+                page = "thanks-" + "".join(secrets.choice(alphabet) for _ in range(22)) + ".html"
+            if row.get("thank_you_page") != f"{SITE}/{page}":
+                row["thank_you_page"] = f"{SITE}/{page}"
+                added = True
+            if row.get("drive_link") and row.get("razorpay_link"):
+                BUNDLE.update(razorpay=row["razorpay_link"], page=page, folder=row["drive_link"])
+                if "placeholder" in (row["razorpay_link"] + row["drive_link"]).lower():
+                    print("WARNING: the bundle row still has placeholder links. Don't deploy until they are real.", file=sys.stderr)
+            continue
         name = by_key.get(norm(row["chapter"]))
         if not name:
             sys.exit(f"{PDF_CSV.name}: chapter {row['chapter']!r} is not in the question bank")
@@ -172,12 +189,28 @@ def load_pdf_links(chapters):
 
 
 def build_thanks_page(c, page, download):
-    """Unlisted Razorpay thank-you page for one paid chapter. See the comment inside for the rules."""
-    name = c["chapter"]
+    """Unlisted Razorpay thank-you page for one paid chapter, or for the bundle when c is None.
+    See the comment inside for the rules."""
+    bundle = c is None
+    name = BUNDLE_NAME if bundle else c["chapter"]
     item_id = slug(name)
-    price = re.sub(r"[^0-9]", "", PDF_PRICE)
+    price = re.sub(r"[^0-9]", "", BUNDLE_PRICE if bundle else PDF_PRICE)
     gtag, nav, footer = shared_chrome()
     gtag_id = re.search(r"G-[A-Z0-9]+", gtag).group(0)
+    if bundle:
+        title_item, item_noun = "PDF Bundle", "PDFs are"
+        intro = "CBSE Class 10 Science · all chapter PDFs: previous year practice questions with the official answers and Mindy's step-by-step explanations."
+        dl_label = "Open your PDF folder &darr;"
+        dl_attrs = " target=\"_blank\""
+        save_note = "Your folder has every paid chapter PDF. Download the ones you need, or all of them, to your phone or computer. This page works as your receipt, so bookmark it if you like."
+        practice_link = f'<a class="btn btn-outline" href="{esc(practice_url())}">Practise Class 10 Science PYQs on MindVsYou &rarr;</a>'
+    else:
+        title_item, item_noun = f"{name} PDF", "PDF is"
+        intro = f"CBSE Class 10 Science · {esc(name)}: previous year practice questions with the official answers and Mindy's step-by-step explanations."
+        dl_label = "Download your PDF &darr;"
+        dl_attrs = " download"
+        save_note = "Save the file to your phone or computer so you always have it. This page works as your receipt, so bookmark it if you like."
+        practice_link = f'<a class="btn btn-outline" href="{esc(practice_url("mcq", c))}">Practise {esc(name)} on MindVsYou &rarr;</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,13 +236,13 @@ def build_thanks_page(c, page, download):
         transaction_id: id,
         currency: 'INR',
         value: {price},
-        items: [{{ item_id: '{item_id}', item_name: {json.dumps(name + ' PDF', ensure_ascii=False)}, item_category: 'PDF', price: {price}, quantity: 1 }}]
+        items: [{{ item_id: '{item_id}', item_name: {json.dumps(title_item, ensure_ascii=False)}, item_category: 'PDF', price: {price}, quantity: 1 }}]
       }});
     }})();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thank You — Your {esc(name)} PDF | MindVsYou</title>
+  <title>Thank You — Your {esc(title_item)} | MindVsYou</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -223,8 +256,8 @@ def build_thanks_page(c, page, download):
 {nav}  <section class="contact-hero">
     <div class="container">
       <span class="eyebrow" style="color:var(--green);">Payment received</span>
-      <h1>Thank you! Your PDF is ready</h1>
-      <p>CBSE Class 10 Science · {esc(name)}: previous year practice questions with the official answers and Mindy's step-by-step explanations.</p>
+      <h1>Thank you! Your {item_noun} ready</h1>
+      <p>{intro}</p>
     </div>
   </section>
 
@@ -232,11 +265,11 @@ def build_thanks_page(c, page, download):
     <div class="container" style="max-width:640px;margin:0 auto;padding:0 16px 48px;text-align:center;">
       <!-- PDF is on Google Drive (mindvsyou@gmail.com, "anyone with the link"). If the file is replaced
            with a new upload, keep the same Drive file (Manage versions) so this link keeps working. -->
-      <p><a id="pdfDownload" class="btn btn-green" href="{esc(download)}" rel="noopener" download>Download your PDF &darr;</a></p>
-      <p style="margin-top:20px;">Save the file to your phone or computer so you always have it. This page works as your receipt, so bookmark it if you like.</p>
-      <p>This PDF is for your own exam preparation. Please don't share the download link or the file, as that is what lets us keep adding new chapters.</p>
+      <p><a id="pdfDownload" class="btn btn-green" href="{esc(download)}" rel="noopener"{dl_attrs}>{dl_label}</a></p>
+      <p style="margin-top:20px;">{save_note}</p>
+      <p>{"These PDFs are" if bundle else "This PDF is"} for your own exam preparation. Please don't share the download link or the file, as that is what lets us keep adding new chapters.</p>
       <p>Didn't get the PDF, or something looks wrong? Email <a href="mailto:hello@mindvsyou.io">hello@mindvsyou.io</a> with the payment id from your Razorpay receipt and we'll sort it out.</p>
-      <p style="margin-top:24px;"><a class="btn btn-outline" href="{esc(practice_url("mcq", c))}">Practise {esc(name)} on MindVsYou &rarr;</a></p>
+      <p style="margin-top:24px;">{practice_link}</p>
     </div>
   </section>
 
@@ -330,6 +363,11 @@ PDF_CSS = r'''  <style>
     .pdf-free .tag { display: inline-block; background: var(--green); color: #0D1B2A; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
     .post-body .pdf-free h3 { color: #fff; font-size: 1.35rem; margin: 10px 0 6px; }
     .post-body .pdf-free p { color: #c9d4e0; margin: 0; font-size: 0.95rem; max-width: 520px; }
+    .post-body .pdf-free p.pdf-deal { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #fff; }
+    .pdf-deal s { font-size: 1.2rem; color: #c9d4e0; }
+    .pdf-deal b { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; }
+    .pdf-deal .off { background: #FFE8A3; color: #7A4B00; font-weight: 800; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; }
+    .pdf-deal .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .pdf-free .btns { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
     .post-body .pdf-free .btns a.btn { justify-content: center; text-align: center; }
     .pdf-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 8px 0 14px; }
@@ -351,29 +389,26 @@ PDF_CSS = r'''  <style>
     .pdf-card.subj-bio { --accent: #1AAE54; --tint: #E7F9EE; }
     .pdf-card.subj-phy { --accent: #2563EB; --tint: #EAF1FE; }
     .pdf-peek { position: relative; display: block; width: 100%; height: 190px; padding: 0; border: 0; border-bottom: 1px solid var(--border); background: var(--tint); overflow: hidden; cursor: zoom-in; }
-    .pdf-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; }
+    /* Cards: only the chapter name and the button stand out; everything else is grey. */
+    .pdf-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; filter: grayscale(1); opacity: 0.55; }
     .pdf-peek::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.95)); }
-    .pdf-peek .look { position: absolute; z-index: 1; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; background: #0D1B2A; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; box-shadow: 0 4px 12px rgba(13, 27, 42, 0.25); }
-    .pdf-peek:hover .look { background: var(--accent); }
+    .pdf-peek .look { position: absolute; z-index: 1; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; background: #E5E7EB; color: #4B5563; font-size: 0.8rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+    .pdf-peek:hover .look { background: #D1D5DB; }
     .pdf-peek-empty { cursor: default; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-weight: 700; }
     .pdf-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
     .pdf-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-    .pdf-chip { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--tint); padding: 4px 9px; border-radius: 999px; }
-    .pdf-badge { font-size: 0.72rem; font-weight: 800; color: #7A4B00; background: #FFE8A3; padding: 4px 9px; border-radius: 999px; }
-    .pdf-badge.free { color: #0D1B2A; background: var(--green); }
-    .post-body .pdf-card h3 { font-size: 1.12rem; margin: 0 0 10px; line-height: 1.3; }
+    .pdf-chip, .pdf-badge { font-size: 0.72rem; font-weight: 700; color: #6B7280; background: #F3F4F6; padding: 4px 9px; border-radius: 999px; }
+    .pdf-chip { letter-spacing: 0.04em; text-transform: uppercase; }
+    .post-body .pdf-card h3 { font-size: 1.35rem; font-weight: 700; color: #000; margin: 0 0 10px; line-height: 1.3; }
     .pdf-big { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
-    .pdf-big b { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; color: var(--text-dark); }
-    .pdf-big span { font-size: 0.9rem; color: var(--text-mid); line-height: 1.3; }
+    .pdf-big b { font-size: 1rem; font-weight: 600; color: #6B7280; }
+    .pdf-big span { font-size: 0.9rem; color: #6B7280; line-height: 1.3; }
     .post-body .pdf-types { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .post-body .pdf-types li { margin: 0; font-size: 0.78rem; color: var(--text-mid); background: var(--off-white); border-radius: 6px; padding: 3px 8px; }
-    .post-body .pdf-extra { font-size: 0.84rem; color: var(--text-mid); margin: 0 0 14px; }
+    .post-body .pdf-types li { margin: 0; font-size: 0.78rem; color: #6B7280; background: #F3F4F6; border-radius: 6px; padding: 3px 8px; }
+    .post-body .pdf-extra { font-size: 0.84rem; color: #6B7280; margin: 0 0 14px; }
     .pdf-buy { margin-top: auto; border-top: 1px dashed var(--border); padding-top: 14px; }
-    .pdf-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .pdf-price { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--text-dark); line-height: 1; }
-    .pdf-ppq { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-align: right; }
     .post-body a.btn.pdf-cta { display: flex; justify-content: center; width: 100%; box-sizing: border-box; font-size: 1rem; padding: 13px 18px; }
-    .post-body .pdf-assure { font-size: 0.76rem; color: var(--text-light); text-align: center; margin: 8px 0 0; }
+    .post-body .pdf-assure { font-size: 0.76rem; color: #6B7280; text-align: center; margin: 8px 0 0; }
     .pdf-soon { display: block; text-align: center; font-weight: 700; color: var(--text-light); background: var(--off-white); border-radius: 10px; padding: 12px; }
     .pdf-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 8px 0 16px; }
     .pdf-samples figure { margin: 0; }
@@ -732,13 +767,13 @@ def build_pdf_page(d):
     has_paid = any(c["chapter"] in PDF_LINKS and c["chapter"] not in FREE_PDFS for c in chapters)
     practice = practice_url()
 
-    title = "CBSE Class 10 Science PYQ Chapter-wise PDFs with Answers | MindVsYou"
-    h1 = "CBSE Class 10 Science PYQ: Chapter-wise PDFs with answers"
+    title = "Chapter-wise PYQ: CBSE Class 10 Science with Answers | MindVsYou"
+    h1 = "Chapter-wise PYQs: CBSE Class 10 Science previous year questions with answers"
     # Kept short (Google shows about 155 characters); the full chapter list is in the page and its FAQ.
     n_free = sum(c["chapter"] in FREE_PDFS for c in chapters)
     n_paid = len(chapters) - n_free
     offer = " ".join(filter(None, [f"{n_free} free," if n_free else "", f"{n_paid} at {PDF_PRICE}." if n_paid else ""]))
-    desc = (f"CBSE Class 10 Science PYQ PDFs, chapter by chapter, with official answers and step-by-step "
+    desc = (f"Chapter-wise PYQ PDFs for CBSE Class 10 Science: previous year questions with official answers and "
             f"explanations. {offer}").rstrip(",")
 
     def price(c):
@@ -783,25 +818,22 @@ def build_pdf_page(d):
             tags += '<span class="pdf-badge free">Free</span>'
         if badges.get(name):
             tags += f'<span class="pdf-badge">{badges[name]}</span>'
-        big = (f'<p class="pdf-big"><b>{q}</b><span>board questions<br>{y0}&ndash;{y1}</span></p>' if q else "")
+        big = (f'<p class="pdf-big"><b>{q}</b><span>board questions &middot; {y0}&ndash;{y1}</span></p>' if q else "")
         types = "".join(f"<li>{n} {short.get(k, k)}</li>" for k, n in (stat(c, "sections") or {}).items())
         extra = " · ".join(filter(None, [f'{stat(c, "with_figures")} with diagrams' if stat(c, "with_figures") else "",
                                          f'{stat(c, "pages")} pages' if stat(c, "pages") else ""]))
         if is_free:
-            price_row = '<span class="pdf-price">Free</span><span class="pdf-ppq">No payment, no sign-up</span>'
             assure = "Instant download &middot; print or read on your phone"
         elif is_paid:
-            price_row = f'<span class="pdf-price">{esc(PDF_PRICE)}</span>'
-            assure = "Instant download after payment &middot; UPI, card or netbanking"
+            assure = "Instant download after payment"
         else:
-            price_row, assure = "", ""
+            assure = ""
         cta = pdf_button(c) or '<span class="pdf-soon">Coming soon</span>'
         return (f'<article class="pdf-card{" subj-" + subj[1] if subj else ""}" id="pdf-{sid}">{peek}<div class="pdf-body">'
                 f'<div class="pdf-top">{tags}</div><h3>{esc(name)}</h3>{big}'
                 + (f'<ul class="pdf-types">{types}</ul>' if types else "")
                 + (f'<p class="pdf-extra">{extra}</p>' if extra else "")
-                + f'<div class="pdf-buy">' + (f'<div class="pdf-price-row">{price_row}</div>' if price_row else "")
-                + cta + (f'<p class="pdf-assure">{assure}</p>' if assure else "") + "</div></div></article>")
+                + f'<div class="pdf-buy">' + cta + (f'<p class="pdf-assure">{assure}</p>' if assure else "") + "</div></div></article>")
 
     groups, jumps = [], []
     placed = set()
@@ -834,8 +866,21 @@ def build_pdf_page(d):
     # Cards first (they sell); trust points and the free banner follow for anyone still deciding.
     # A div, not <nav>: style.css makes every <nav> the sticky site header.
     jump_nav = f'<div class="pdf-jump" role="navigation" aria-label="Jump to subject">{"".join(jumps)}</div>' if len(jumps) > 1 else ""
+    paid_names = [c["chapter"] for c in chapters if c["chapter"] in PDF_LINKS and c["chapter"] not in FREE_PDFS]
+    unit = int(re.sub(r"[^0-9]", "", PDF_PRICE))
+    bundle_price = int(re.sub(r"[^0-9]", "", BUNDLE_PRICE))
+    separate = unit * len(paid_names)
+    off = round(100 * (separate - bundle_price) / separate) if separate else 0
+    bundle_ok = bool(BUNDLE) and len(paid_names) > 1 and separate > bundle_price
+    bundle_banner = (
+        f'<div class="pdf-free pdf-bundle" id="bundle"><div><span class="tag">Best value</span>'
+        f'<h3>All {len(paid_names)} paid chapters</h3>'
+        f'<p class="pdf-deal"><s><span class="sr-only">Original price </span>&#8377;{separate}</s><b>{esc(BUNDLE_PRICE)}</b><span class="off">{off}% off</span></p></div>'
+        f'<div class="btns"><a class="btn btn-green" href="{esc(BUNDLE["razorpay"])}" data-buy-pdf="{esc(BUNDLE_NAME)}" data-price="{bundle_price}" '
+        f'aria-label="Buy all {len(paid_names)} paid CBSE Class 10 Science chapter PDFs for {esc(BUNDLE_PRICE)}">Get all {len(paid_names)} chapters</a></div></div>'
+    ) if bundle_ok else ""
     cards = (f'<div class="pdf-wide"><h2 id="chapter-pdfs">Pick your chapter <span class="pdf-h2-note">Tap any page to look inside</span></h2>'
-             f'{jump_nav}{"".join(groups)}{trust}{free_banner}</div>')
+             f'{bundle_banner}{jump_nav}{"".join(groups)}{trust}{free_banner}</div>')
     lightbox = (
         '<dialog class="pdf-lightbox" id="pdfLightbox" aria-label="PDF preview">'
         '<button type="button" class="lb-close" aria-label="Close preview">&times;</button>'
@@ -880,6 +925,9 @@ def build_pdf_page(d):
         faqs.append(("How do I get a paid chapter PDF?",
                      f"Click Get the PDF on the chapter, pay {PDF_PRICE} on the secure Razorpay page with UPI, card or netbanking, and you are taken straight to a page with your download button. "
                      "If anything goes wrong, email hello@mindvsyou.io with your payment id."))
+    if bundle_ok:
+        faqs.append(("Is there a bundle of all the CBSE Class 10 Science chapter PDFs?",
+                     f"Yes. All {len(paid_names)} paid chapter PDFs come in one Google Drive folder for {BUNDLE_PRICE} instead of ₹{separate} ({off}% off). Pay once on Razorpay and you are taken to a page with a link to the folder."))
     faqs.append(("Can I practice the same questions online instead?",
                  f"Yes. The same CBSE Class 10 Science PYQs can be practiced chapter by chapter on pyq.mindvsyou.io, where questions you get wrong come back for another shot. "
                  f"See {PAGE_URL} for what each chapter covers."))
@@ -909,6 +957,14 @@ def build_pdf_page(d):
                             "url": f"{PDF_PAGE_URL}#chapter-pdfs"}}}
              for i, c in enumerate(chapters, 1)]},
     ]
+    if bundle_ok:
+        ld.append({"@context": "https://schema.org", "@type": "Product",
+                   "name": f"CBSE Class 10 Science PYQ PDF bundle ({len(paid_names)} chapters)",
+                   "description": f"All {len(paid_names)} paid chapter-wise CBSE Class 10 Science previous year question PDFs ({y0}–{y1}), "
+                                  "with official answers and Mindy's step-by-step explanations, in one folder.",
+                   "brand": {"@type": "Brand", "name": "MindVsYou"}, "category": "Study material",
+                   "offers": {"@type": "Offer", "priceCurrency": "INR", "price": str(bundle_price),
+                              "availability": "https://schema.org/InStock", "url": f"{PDF_PAGE_URL}#bundle"}})
     ld_html = "".join(
         f'  <script type="application/ld+json">\n  {json.dumps(x, indent=2, ensure_ascii=False)}\n  </script>\n' for x in ld)
 
@@ -1007,3 +1063,6 @@ if __name__ == "__main__":
     for name, (page, download) in THANKS.items():
         (ROOT / page).write_text(build_thanks_page(by_name[name], page, download), encoding="utf-8", newline="\n")
         print(f"Wrote thank-you page for {name}: {SITE}/{page}")
+    if BUNDLE:
+        (ROOT / BUNDLE["page"]).write_text(build_thanks_page(None, BUNDLE["page"], BUNDLE["folder"]), encoding="utf-8", newline="\n")
+        print(f"Wrote bundle thank-you page: {SITE}/{BUNDLE['page']}")

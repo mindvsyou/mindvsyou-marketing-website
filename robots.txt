@@ -2,7 +2,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /mindvsyou-preview.html
 
 # AI crawlers — explicitly welcomed
 User-agent: GPTBot

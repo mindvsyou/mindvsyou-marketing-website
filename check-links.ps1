@@ -65,7 +65,7 @@ $before = $failures
 $mapped = @($sm.urlset.url | ForEach-Object { ([uri]$_.loc).AbsolutePath.TrimStart('/') } | ForEach-Object { if ($_ -eq '') { 'index.html' } else { $_ } })
 foreach ($m in $mapped) { if (-not (Test-Path (Join-Path $root $m))) { Fail "sitemap lists '$m' but the file does not exist" } }
 foreach ($p in $pages) {
-    if ($noSitemap -contains $p.Name -or $p.Name -eq 'mindvsyou-preview.html') { continue }
+    if ($noSitemap -contains $p.Name) { continue }
     if ($mapped -notcontains $p.Name) { Fail "$($p.Name) is not in sitemap.xml" }
 }
 if ($failures -eq $before) { Ok "sitemap matches the files" }

@@ -5,7 +5,7 @@
 // ---- CONFIG: EDIT THESE ----
 const CONFIG = {
   productName:    "MindVsYou",          // ← Change your product name here
-  tagline:        "CBSE Board Prep, Online",
+  tagline:        "We make quality education personalised",
   appLink:        "https://pyq.mindvsyou.io",  // ← Your web app
   contactEmail:   "hello@mindvsyou.io",
   contactPhone:   "+91 84489 70354",
