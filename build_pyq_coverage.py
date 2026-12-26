@@ -99,6 +99,7 @@ PDF_STATS = ROOT / "data" / "chapter-pdf-stats.json"
 PDF_PRICE = "₹49"  # shown in the copy; keep equal to the Razorpay payment pages
 BUNDLE_PRICE = "₹199"  # all paid chapters in one Drive folder; keep equal to the bundle's Razorpay payment page
 BUNDLE_NAME = "All chapters bundle"  # also the GA pdf_chapter value for the bundle
+WHATSAPP_PRACTICE = "https://wa.me/917905574323?text=Hi"  # practice bot, free for students
 BUNDLE = {}  # filled by load_pdf_links() from a CSV row with type=bundle: razorpay, page, folder
 PDF_LINKS = {}  # endpoint chapter name -> Razorpay payment page; filled by load_pdf_links()
 FREE_PDFS = {}  # endpoint chapter name -> direct-download URL; filled by load_pdf_links()
@@ -363,11 +364,17 @@ PDF_CSS = r'''  <style>
     .pdf-free .tag { display: inline-block; background: var(--green); color: #0D1B2A; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
     .post-body .pdf-free h3 { color: #fff; font-size: 1.35rem; margin: 10px 0 6px; }
     .post-body .pdf-free p { color: #c9d4e0; margin: 0; font-size: 0.95rem; max-width: 520px; }
-    .post-body .pdf-free p.pdf-deal { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #fff; }
-    .pdf-deal s { font-size: 1.2rem; color: #c9d4e0; }
-    .pdf-deal b { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; }
-    .pdf-deal .off { background: #FFE8A3; color: #7A4B00; font-weight: 800; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; }
-    .pdf-deal .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 28px; max-width: 640px; }
+    .post-body .duo-card { display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 16px; padding: 14px 10px; border: 1px solid #CFE8D6; background: #F1FBF4; }
+    .post-body .duo-card.paid { border-color: #EADFAE; background: #FFFAEA; }
+    .duo-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; background: #1F7A3D; color: #fff; }
+    .duo-card.paid .duo-tag { background: #FFE8A3; color: #7A4B00; }
+    .post-body .duo-card h3 { font-size: 1.05rem; line-height: 1.25; margin: 10px 0 4px; color: #0D1B2A; }
+    .post-body .duo-card p { margin: 0 0 12px; font-size: 0.95rem; color: #4B5563; }
+    .duo-card s { color: #6B7280; }
+    .duo-card b { font-size: 1.25rem; color: #0D1B2A; }
+    .post-body .duo-card a.btn { margin-top: auto; width: 100%; box-sizing: border-box; justify-content: center; text-align: center; padding: 11px 6px; font-size: 0.95rem; white-space: nowrap; }
+    .duo .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .pdf-free .btns { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
     .post-body .pdf-free .btns a.btn { justify-content: center; text-align: center; }
     .pdf-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 8px 0 14px; }
@@ -872,15 +879,19 @@ def build_pdf_page(d):
     separate = unit * len(paid_names)
     off = round(100 * (separate - bundle_price) / separate) if separate else 0
     bundle_ok = bool(BUNDLE) and len(paid_names) > 1 and separate > bundle_price
+    # Two cards side by side, also on phones: the free option is read first, so the page doesn't open with a price.
+    # Wording agreed with the user line by line (2026-12-26).
     bundle_banner = (
-        f'<div class="pdf-free pdf-bundle" id="bundle"><div><span class="tag">Best value</span>'
-        f'<h3>All {len(paid_names)} paid chapters</h3>'
-        f'<p class="pdf-deal"><s><span class="sr-only">Original price </span>&#8377;{separate}</s><b>{esc(BUNDLE_PRICE)}</b><span class="off">{off}% off</span></p></div>'
-        f'<div class="btns"><a class="btn btn-green" href="{esc(BUNDLE["razorpay"])}" data-buy-pdf="{esc(BUNDLE_NAME)}" data-price="{bundle_price}" '
-        f'aria-label="Buy all {len(paid_names)} paid CBSE Class 10 Science chapter PDFs for {esc(BUNDLE_PRICE)}">Get all {len(paid_names)} chapters</a></div></div>'
+        f'<div class="duo" id="bundle">'
+        f'<div class="duo-card"><span class="duo-tag">FREE</span><h3>Practice on WhatsApp</h3><p>Just send &ldquo;Hi&rdquo;</p>'
+        f'<a class="btn btn-green" href="{WHATSAPP_PRACTICE}" data-whatsapp="pdf_top">Start chat</a></div>'
+        f'<div class="duo-card paid"><span class="duo-tag">{off}% OFF</span><h3>{len(paid_names)} chapter PDFs</h3>'
+        f'<p><s><span class="sr-only">Original price </span>&#8377;{separate}</s> <b>{esc(BUNDLE_PRICE)}</b></p>'
+        f'<a class="btn btn-green" href="{esc(BUNDLE["razorpay"])}" data-buy-pdf="{esc(BUNDLE_NAME)}" data-price="{bundle_price}" '
+        f'aria-label="Get PDFs: all {len(paid_names)} paid CBSE Class 10 Science chapters for {esc(BUNDLE_PRICE)}">Get PDFs</a></div></div>'
     ) if bundle_ok else ""
-    cards = (f'<div class="pdf-wide"><h2 id="chapter-pdfs">Pick your chapter <span class="pdf-h2-note">Tap any page to look inside</span></h2>'
-             f'{bundle_banner}{jump_nav}{"".join(groups)}{trust}{free_banner}</div>')
+    cards = (f'<div class="pdf-wide">{bundle_banner}<h2 id="chapter-pdfs">Pick your chapter <span class="pdf-h2-note">Tap any page to look inside</span></h2>'
+             f'{jump_nav}{"".join(groups)}{trust}{free_banner}</div>')
     lightbox = (
         '<dialog class="pdf-lightbox" id="pdfLightbox" aria-label="PDF preview">'
         '<button type="button" class="lb-close" aria-label="Close preview">&times;</button>'

@@ -60,7 +60,7 @@ GA Explore has "PDF sales funnel" (made 2026-11-03): page_view on class-10-scien
 The script also writes each paid chapter's `thanks-<random>.html` (one per chapter; a paid row with a Drive link
 but no `thank_you_page` gets a new random name written back to the CSV). The user sets that URL as the
 Razorpay payment page's redirect; a Buy PDF button appears only once `razorpay_link` is filled in. A bundle row in the CSV (`type=bundle`, `drive_link` = Drive FOLDER link, `razorpay_link` = the ₹199 payment page; price in
-`BUNDLE_PRICE` in the script) adds a "Best value" banner, FAQ and schema to the PDF page and writes its own thank-you page. It reports as GA
+`BUNDLE_PRICE` in the script) adds two side-by-side cards above "Pick your chapter" (free WhatsApp practice and the bundle; wording agreed with the user, discuss before changing it), FAQ and schema to the PDF page and writes its own thank-you page. It reports as GA
 `pdf_chapter` = "All chapters bundle". Real links are in the CSV since 2026-12-26; the build warns if a placeholder comes back.
 The coverage page stays facts + practice for students and
 AI assistants, with just one plain link to the PDF page; don't put PDF buttons back on it.
