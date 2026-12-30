@@ -1,15 +1,16 @@
 # MindVsYou
 
-> MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students log in at pyq.mindvsyou.io with a Student ID and PIN — no app install required — and practice MCQs, case-based questions, and real Previous Year Questions (PYQs) for CBSE Class 10 Science (Mathematics coming soon), with instant answer explanations and progress tracking.
+> MindVsYou is a browser-based CBSE Class 10 board exam practice platform. Students practise real previous year questions (PYQs) for Class 10 Science and Maths at pyq.mindvsyou.io, one question at a time in a chat style, with answers and explanations. No app install is needed.
 
 ## Key facts
 - Product: pyq.mindvsyou.io (the practice app). mindvsyou.io (this marketing site).
 - Audience: CBSE Class 10 students; also schools and coaching institutes enrolling their students.
-- Pricing: Free during beta for the first 100 students. No credit card required.
-- Subjects available: Science (live). Mathematics (in development, not yet available).
-- Practice formats: MCQs, case-based questions, VSA/SA/LA written-answer questions, full past-year board paper PDF downloads with official answer keys.
-- Guests can try a few questions without registering; registration (Student ID + 4-digit PIN, no email/password) unlocks saved progress and a revision dashboard.
-- Registered students get 50 new PYQ questions per day; guests are unlimited but won't repeat questions already seen in that browser.
+- Pricing: students can start without paying or registering, within daily limits.
+- Subjects available: Class 10 Science and Maths.
+- Practice formats: MCQs (checked instantly), written questions with model answers (self-rated), revision of wrong answers, and past board paper PDFs with answers. Science also has MCQ and written worksheet PDFs and a Most Repeated Questions set.
+- Ask Mindy: a study assistant that answers doubts about a question, with a daily message limit.
+- Guests can practise without registering; their progress stays on that device for 30 days. Registration (Student ID and 4-digit PIN) keeps progress across devices.
+- Daily limits: guests 20 MCQs and 10 written questions; registered students 50 MCQs and 20 written questions. Revising wrong answers has no limit.
 - Contact: hello@mindvsyou.io
 
 ## Pages
@@ -22,6 +23,39 @@
 - [About](https://mindvsyou.io/about.html): Mission and founding story.
 - [Study Tips](https://mindvsyou.io/blog.html): CBSE Class 10 Science guides on PYQs, MCQs, case-based and Assertion-Reason questions, revision and board preparation.
 - [Contact](https://mindvsyou.io/contact.html): Support and partnership contact form.
+
+## Class 10 previous year questions by chapter
+
+### Science
+- [Acids, Bases and Salts PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-acids-bases-and-salts-pyq.html): All 131 CBSE Class 10 Science Acids, Bases and Salts previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Carbon and Its Compounds PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-carbon-and-its-compounds-pyq.html): All 107 CBSE Class 10 Science Carbon and Its Compounds previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Chemical Reactions and Equations PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-chemical-reactions-and-equations-pyq.html): All 135 CBSE Class 10 Science Chemical Reactions and Equations previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Control and Coordination PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-control-and-coordination-pyq.html): All 101 CBSE Class 10 Science Control and Coordination previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Electricity PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-electricity-pyq.html): All 118 CBSE Class 10 Science Electricity previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Heredity PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-heredity-pyq.html): All 82 CBSE Class 10 Science Heredity previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [How Do Organisms Reproduce? PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-how-do-organisms-reproduce-pyq.html): All 107 CBSE Class 10 Science How Do Organisms Reproduce? previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Life Processes PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-life-processes-pyq.html): All 160 CBSE Class 10 Science Life Processes previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Light – Reflection and Refraction PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-light-reflection-and-refraction-pyq.html): All 110 CBSE Class 10 Science Light – Reflection and Refraction previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Magnetic Effects of Electric Current PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-magnetic-effects-of-electric-current-pyq.html): All 99 CBSE Class 10 Science Magnetic Effects of Electric Current previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Metals and Non-Metals PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-metals-and-non-metals-pyq.html): All 113 CBSE Class 10 Science Metals and Non-Metals previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Our Environment PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-our-environment-pyq.html): All 98 CBSE Class 10 Science Our Environment previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [The Human Eye and the Colourful World PYQs: CBSE Class 10 Science 2023–2026 with Answers](https://mindvsyou.io/class-10-science-the-human-eye-and-the-colourful-world-pyq.html): All 101 CBSE Class 10 Science The Human Eye and the Colourful World previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+
+### Maths
+- [Areas Related to Circles PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-areas-related-to-circles-pyq.html): All 65 CBSE Class 10 Maths Areas Related to Circles previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Arithmetic Progressions PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-arithmetic-progressions-pyq.html): All 92 CBSE Class 10 Maths Arithmetic Progressions previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Circles PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-circles-pyq.html): All 114 CBSE Class 10 Maths Circles previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Coordinate Geometry PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-coordinate-geometry-pyq.html): All 116 CBSE Class 10 Maths Coordinate Geometry previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Introduction to Trigonometry PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-introduction-to-trigonometry-pyq.html): All 169 CBSE Class 10 Maths Introduction to Trigonometry previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Pair of Linear Equations in Two Variables PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-pair-of-linear-equations-in-two-variables-pyq.html): All 102 CBSE Class 10 Maths Pair of Linear Equations in Two Variables previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Polynomials PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-polynomials-pyq.html): All 100 CBSE Class 10 Maths Polynomials previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Probability PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-probability-pyq.html): All 109 CBSE Class 10 Maths Probability previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Quadratic Equations PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-quadratic-equations-pyq.html): All 85 CBSE Class 10 Maths Quadratic Equations previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Real Numbers PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-real-numbers-pyq.html): All 101 CBSE Class 10 Maths Real Numbers previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Some Applications of Trigonometry PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-some-applications-of-trigonometry-pyq.html): All 64 CBSE Class 10 Maths Some Applications of Trigonometry previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Statistics PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-statistics-pyq.html): All 86 CBSE Class 10 Maths Statistics previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Surface Areas and Volumes PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-surface-areas-and-volumes-pyq.html): All 69 CBSE Class 10 Maths Surface Areas and Volumes previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
+- [Triangles PYQs: CBSE Class 10 Maths 2023–2026 with Answers](https://mindvsyou.io/class-10-maths-triangles-pyq.html): All 126 CBSE Class 10 Maths Triangles previous year questions (2023–2026), sorted by topic, with answers and step-by-step explanations.
 
 ## Study Tips guides (CBSE Class 10 Science)
 
