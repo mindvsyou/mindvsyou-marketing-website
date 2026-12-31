@@ -228,6 +228,8 @@ def build_thanks_page(c, page, download):
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
     gtag('js', new Date());
+    // Not counted: local previews, the Claude desktop browser, and browsers that opened ?notrack=1 (?notrack=0 undoes it).
+    (function(){{var v=new URLSearchParams(location.search).get('notrack'),off=v==='1';try{{if(off)localStorage.setItem('notrack','1');if(v==='0')localStorage.removeItem('notrack');off=localStorage.getItem('notrack')==='1'}}catch(e){{}}window['ga-disable-{gtag_id}']=off||!['mindvsyou.io','www.mindvsyou.io'].includes(location.hostname)||navigator.userAgent.includes('Claude/')}})();
     gtag('config', '{gtag_id}', {{ page_location: 'https://mindvsyou.io/pdf-thank-you', page_referrer: '' }});
     (function () {{
       var key = 'pdfPurchaseSent:{item_id}';

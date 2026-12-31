@@ -12,6 +12,8 @@ Local preview: `python -m http.server 8765` (configured in `.claude/launch.json`
 - Measurement ID: `G-JM406K6TT0`, under the Google account mindvsyou@gmail.com, GA account "mindvsyou".
 - The gtag snippet is pasted at the top of `<head>` on every page. New pages need it too,
   except the pages listed under "Privacy rule" below.
+  Copy it whole: its `ga-disable` line keeps our own visits out (any host other than mindvsyou.io,
+  the Claude desktop browser, and browsers that opened `?notrack=1`; `?notrack=0` undoes it).
 - CTA conversions: `main.js` → `initCtaTracking()` sends a `cta_click` event for every link
   to `CONFIG.appLink` (pyq.mindvsyou.io), with `cta_text`, `cta_location` and `link_url`.
   `cta_click` is marked as a key event in GA4 (Admin → Data display → Events), done 2026-09-24.
